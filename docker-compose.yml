@@ -1,0 +1,10 @@
+services:
+  localstack:
+    container_name: localstack_aws_mock
+    image: localstack/localstack:latest
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      - SERVICES=s3,iam
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - DISABLE_EVENTS=1

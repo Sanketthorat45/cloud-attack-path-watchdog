@@ -1,0 +1,8 @@
+boto3
+neo4j
+GitPython
+azure-storage-blob
+google-cloud-storage
+apscheduler
+streamlit
+pytest
