@@ -1,7 +1,7 @@
 import re, math
 
 PATTERNS = {
-    "AWS Access Key": (r"\b(AKIA|ASIA)[0-9A-Z]{16}\b", "Critical"),
+    "AWS Access Key": (r"\b(AKIA|ASIA|LKIA)[0-9A-Z]{16}\b", "Critical"),
     "AWS Secret Key": (r"(?i)aws.{0,20}['\"][0-9a-zA-Z/+]{40}['\"]", "Critical"),
     "GitHub Token":   (r"\bghp_[A-Za-z0-9]{36}\b", "Critical"),
     "Slack Token":    (r"\bxox[baprs]-[0-9A-Za-z-]{10,}\b", "High"),

@@ -37,22 +37,26 @@ iam.put_role_policy(RoleName="AdminRole", PolicyName="admin-all",
 for u in ["dev-intern", "ci-bot", "readonly-user", "policy-editor"]:
     safe(iam.create_user, UserName=u)
 
-# dev-intern: sirf AdminRole assume kar sakta hai (trust policy me hai)
 iam.put_user_policy(UserName="dev-intern", PolicyName="assume-roles",
                     PolicyDocument=policy_doc("sts:AssumeRole",
                                               f"arn:aws:iam::{ACCOUNT}:role/AdminRole"))
 
-# ci-bot: CreatePolicyVersion = apni policy ko admin bana sakta hai
 iam.put_user_policy(UserName="ci-bot", PolicyName="ci-perms",
                     PolicyDocument=policy_doc(["iam:CreatePolicyVersion", "s3:ListBucket"]))
 
-# policy-editor: AttachUserPolicy = khud pe AdministratorAccess laga sakta hai
 iam.put_user_policy(UserName="policy-editor", PolicyName="editor-perms",
                     PolicyDocument=policy_doc(["iam:AttachUserPolicy"]))
 
-# readonly-user: control, koi escalation nahi
 iam.put_user_policy(UserName="readonly-user", PolicyName="ro",
                     PolicyDocument=policy_doc(["s3:GetObject", "s3:ListBucket"]))
+
+# ci-bot ki access key (leaked-key demo ke liye, LAB ONLY)
+keys = iam.list_access_keys(UserName="ci-bot")["AccessKeyMetadata"]
+if not keys:
+    k = iam.create_access_key(UserName="ci-bot")["AccessKey"]
+    print("ci-bot key (LAB ONLY):", k["AccessKeyId"])
+else:
+    print("ci-bot key (LAB ONLY):", keys[0]["AccessKeyId"])
 
 print("Users:", [u["UserName"] for u in iam.list_users()["Users"]])
 print("Roles:", [r["RoleName"] for r in iam.list_roles()["Roles"]])
