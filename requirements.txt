@@ -5,4 +5,4 @@ azure-storage-blob
 google-cloud-storage
 apscheduler
 streamlit
-pytest
+pytestpandas
